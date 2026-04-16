@@ -1,0 +1,5 @@
+<div class="card">
+  <h2 class="err">Something went wrong</h2>
+  <p><code><%= it.message %></code></p>
+  <p><a href="/">Go home</a></p>
+</div>

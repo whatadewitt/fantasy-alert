@@ -1,0 +1,28 @@
+{
+  "name": "fantasy-alert",
+  "version": "0.1.0",
+  "description": "Yahoo fantasy baseball lineup alerter for Mac mini. Pushes to iOS/macOS/Windows via ntfy.sh.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "refresh-chadwick": "node scripts/refresh-chadwick.js",
+    "install-launchd": "node scripts/install-launchd.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@fastify/formbody": "^7.4.0",
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^16.4.5",
+    "eta": "^3.5.0",
+    "fastify": "^4.28.1",
+    "luxon": "^3.5.0",
+    "node-cron": "^3.0.3",
+    "yahoo-fantasy": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

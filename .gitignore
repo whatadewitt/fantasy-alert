@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.local
+
+# Persistent state written by the running app
+data/tokens.json
+data/config.json
+data/state.sqlite
+data/state.sqlite-journal
+data/state.sqlite-wal
+data/state.sqlite-shm
+data/chadwick-people.csv
+
+# Build / editor artifacts
+.DS_Store
+*.log
+.vscode/
+.idea/

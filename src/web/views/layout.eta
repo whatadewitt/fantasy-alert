@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= it.title || 'Fantasy Alert' %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+    header { display: flex; align-items: baseline; justify-content: space-between;
+             border-bottom: 1px solid #8883; padding-bottom: 0.5rem; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    nav a { margin-left: 1rem; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .btn { display: inline-block; padding: 0.55rem 1rem; background: #6001d2; color: #fff;
+           border: 0; border-radius: 6px; text-decoration: none; font-weight: 600;
+           cursor: pointer; font-size: 0.95rem; }
+    .btn.secondary { background: #666; }
+    .btn.danger    { background: #b00020; }
+    .card { border: 1px solid #8883; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #8882; vertical-align: top; }
+    input[type=text] { padding: 0.4rem 0.6rem; border: 1px solid #8884; border-radius: 4px;
+                       width: 100%; box-sizing: border-box; background: transparent; color: inherit; }
+    .muted { color: #8888; font-size: 0.9rem; }
+    .ok   { color: #22863a; }
+    .err  { color: #b00020; }
+    .warn { color: #b58900; }
+    code { background: #8881; padding: 0.1rem 0.3rem; border-radius: 3px; }
+    .row { display: flex; gap: 0.5rem; align-items: center; }
+    .flash { padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .flash.ok  { background: #22863a22; }
+    .flash.err { background: #b0002022; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fantasy Alert</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/status">Status</a>
+    </nav>
+  </header>
+  <% if (it.flash) { %>
+    <div class="flash <%= it.flash.type %>"><%= it.flash.message %></div>
+  <% } %>
+  <%~ it.body %>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<% if (it.dryRun) { %>
+  <div class="card"><span class="warn">Dry run mode</span> — alerts will not be sent to ntfy.</div>
+<% } %>
+
+<% if (!it.authed) { %>
+  <div class="card">
+    <p class="err">Not signed in to Yahoo.</p>
+    <p><a class="btn" href="/auth/yahoo">Sign in</a></p>
+  </div>
+<% } %>
+
+<h2>Monitored teams</h2>
+<% if (!it.teams || it.teams.length === 0) { %>
+  <p class="muted">No teams are being monitored. Pick some on the <a href="/">home page</a>.</p>
+<% } else { %>
+  <% it.teams.forEach(function(t) { %>
+    <div class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <strong><%= t.teamName %></strong>
+          <span class="muted"> — <%= t.leagueName %></span>
+          <div class="muted">
+            topic <code><%= t.ntfyTopic %></code>
+            · team <code><%= t.teamKey %></code>
+          </div>
+        </div>
+        <form method="post" action="/api/tick" onsubmit="this.querySelector('button').disabled=true">
+          <input type="hidden" name="teamKey" value="<%= t.teamKey %>">
+          <button class="btn secondary" type="submit">Run check now</button>
+        </form>
+      </div>
+      <% if (t.lastTick) { %>
+        <div class="muted" style="margin-top: 0.5rem;">
+          Last tick: <%= t.lastTick.created_at %> —
+          <span class="<%= t.lastTick.result === 'ok' ? 'ok' : (t.lastTick.result === 'error' ? 'err' : 'warn') %>">
+            <%= t.lastTick.result %>
+          </span>
+          <% if (t.lastTick.message) { %> · <%= t.lastTick.message %><% } %>
+        </div>
+      <% } else { %>
+        <div class="muted" style="margin-top: 0.5rem;">No checks run yet.</div>
+      <% } %>
+    </div>
+  <% }) %>
+<% } %>
+
+<h2>Recent alerts</h2>
+<% if (!it.alerts || it.alerts.length === 0) { %>
+  <p class="muted">No alerts fired yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Time</th><th>Team</th><th>Kind</th><th>Title</th></tr></thead>
+    <tbody>
+      <% it.alerts.forEach(function(a) { %>
+        <tr>
+          <td class="muted"><%= a.created_at %></td>
+          <td class="muted"><code><%= a.team_key %></code></td>
+          <td><%= a.kind %></td>
+          <td><%= a.title %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
